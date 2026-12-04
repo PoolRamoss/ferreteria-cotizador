@@ -50,7 +50,7 @@ class ProductControllerTest extends AbstractIntegrationTest {
         long category = firstCategoryId();
         String code = uniqueCode();
 
-        String created = create(body(code.toLowerCase(), "Cemento Sol 42.5 kg", category, "32.50", "10"))
+        String created = create(body(code.toLowerCase(), "Cemento Portland tipo I 42.5 kg", category, "32.50", "10"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.code").value(code))
                 .andExpect(jsonPath("$.currentStock").value(0))
@@ -59,7 +59,7 @@ class ProductControllerTest extends AbstractIntegrationTest {
 
         mvc.perform(put("/api/products/" + id).header("Authorization", bearer())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(body(code, "Cemento Sol 42.5 kg (nuevo)", category, "33.00", "10")))
+                        .content(body(code, "Cemento Portland tipo I 42.5 kg (nuevo)", category, "33.00", "10")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.salePrice").value(33.00));
 
