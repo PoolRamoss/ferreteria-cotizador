@@ -73,16 +73,18 @@ public class DemoDataSeeder implements ApplicationRunner {
             new P("CLA-002", "Clavo con cabeza 2 pulg", "Clavos y tornillos", Unit.KG, "4.80", "6.80", "30", "85"),
             new P("CLA-003", "Clavo con cabeza 3 pulg", "Clavos y tornillos", Unit.KG, "4.60", "6.50", "30", "70"),
             new P("CLA-025", "Clavo para calamina 2 1/2 pulg", "Clavos y tornillos", Unit.KG, "6.20", "8.50", "15", "9"),
-            new P("TOR-001", "Tornillo drywall 6 x 1 pulg (caja x 100)", "Clavos y tornillos", Unit.UNIT, "3.20", "5.00", "20", "75"),
-            new P("TOR-002", "Tornillo autorroscante 8 x 1 1/2 pulg (caja x 100)", "Clavos y tornillos", Unit.UNIT, "5.50", "8.50", "20", "60"),
+            new P("TOR-001", "Tornillo drywall 6 x 1 pulg (x 100)", "Clavos y tornillos", Unit.BOX, "3.20", "5.00", "20", "75"),
+            new P("TOR-002", "Tornillo autorroscante 8 x 1 1/2 pulg (x 100)", "Clavos y tornillos", Unit.BOX, "5.50", "8.50", "20", "60"),
             new P("TAR-001", "Taruga plástica 1/4 pulg con tornillo (bolsa x 50)", "Clavos y tornillos", Unit.BAG, "4.00", "6.50", "15", "48"),
             // Pinturas y acabados
-            new P("PIN-001", "Pintura látex blanco mate (galón)", "Pinturas y acabados", Unit.UNIT, "38.00", "54.90", "12", "40"),
-            new P("PIN-002", "Pintura látex marfil (galón)", "Pinturas y acabados", Unit.UNIT, "38.00", "54.90", "12", "25"),
-            new P("PIN-004", "Thinner acrílico (galón)", "Pinturas y acabados", Unit.UNIT, "25.00", "36.00", "8", "6"),
-            new P("PIN-005", "Imprimante para muros (galón)", "Pinturas y acabados", Unit.UNIT, "29.00", "42.00", "10", "20"),
+            new P("PIN-001", "Pintura látex blanco mate", "Pinturas y acabados", Unit.GALLON, "38.00", "54.90", "12", "40"),
+            new P("PIN-002", "Pintura látex marfil", "Pinturas y acabados", Unit.GALLON, "38.00", "54.90", "12", "25"),
+            new P("PIN-004", "Thinner acrílico", "Pinturas y acabados", Unit.GALLON, "25.00", "36.00", "8", "6"),
+            new P("PIN-005", "Imprimante para muros", "Pinturas y acabados", Unit.GALLON, "29.00", "42.00", "10", "20"),
             new P("BRO-001", "Brocha de cerda mixta 2 pulg", "Pinturas y acabados", Unit.UNIT, "3.50", "6.00", "12", "45"),
             new P("BRO-002", "Brocha de cerda mixta 4 pulg", "Pinturas y acabados", Unit.UNIT, "7.00", "11.90", "10", "30"),
+            new P("PIN-006", "Pintura esmalte sintético negro (1/4 de galón)", "Pinturas y acabados", Unit.LITER, "17.50", "26.90", "6", "30"),
+            new P("PIN-010", "Pintura látex exteriores (balde de 4 galones)", "Pinturas y acabados", Unit.BUCKET, "165.00", "229.90", "3", "9"),
             // Gasfitería y PVC
             new P("PVC-001", "Tubo PVC SAP 1/2 pulg x 5 m", "Gasfitería y PVC", Unit.UNIT, "7.80", "11.50", "20", "70"),
             new P("PVC-002", "Tubo PVC SAP 3/4 pulg x 5 m", "Gasfitería y PVC", Unit.UNIT, "10.50", "15.00", "20", "55"),
@@ -96,6 +98,7 @@ public class DemoDataSeeder implements ApplicationRunner {
             new P("FOC-012", "Foco LED 12 W luz cálida", "Electricidad e iluminación", Unit.UNIT, "5.00", "8.90", "30", "35"),
             new P("INT-001", "Interruptor simple empotrable", "Electricidad e iluminación", Unit.UNIT, "3.20", "5.90", "20", "60"),
             new P("TAB-001", "Cinta aislante 3/4 pulg x 10 m", "Electricidad e iluminación", Unit.UNIT, "1.80", "3.50", "25", "80"),
+            new P("ELE-020", "Cinta autofusionable (rollo de 3 m)", "Electricidad e iluminación", Unit.ROLL, "6.00", "10.90", "10", "28"),
             // Herramientas
             new P("HER-001", "Martillo de uña 16 oz", "Herramientas", Unit.UNIT, "18.00", "29.90", "6", "14"),
             new P("HER-002", "Alicate universal 8 pulg", "Herramientas", Unit.UNIT, "16.00", "27.90", "6", "12"),
@@ -108,7 +111,7 @@ public class DemoDataSeeder implements ApplicationRunner {
             new P("SEG-002", "Candado de acero 50 mm", "Seguridad y cerrajería", Unit.UNIT, "18.00", "32.90", "6", "14"),
             new P("SEG-003", "Cerradura de embutir para puerta", "Seguridad y cerrajería", Unit.UNIT, "45.00", "74.90", "4", "3"),
             new P("SEG-004", "Casco de seguridad blanco", "Seguridad y cerrajería", Unit.UNIT, "7.00", "13.90", "10", "40"),
-            new P("SEG-005", "Guantes de cuero (par)", "Seguridad y cerrajería", Unit.UNIT, "6.00", "11.90", "12", "50"));
+            new P("SEG-005", "Guantes de cuero", "Seguridad y cerrajería", Unit.PAIR, "6.00", "11.90", "12", "50"));
 
     private static final List<String[]> CUSTOMERS = List.of(
             new String[]{"Constructora Los Andes S.A.C.", "987000101"},

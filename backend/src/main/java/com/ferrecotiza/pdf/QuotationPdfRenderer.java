@@ -265,6 +265,14 @@ public class QuotationPdfRenderer {
             case "KG" -> "kg";
             case "BAG" -> "Bolsa";
             case "METER" -> "m";
+            case "LITER" -> "Litro";
+            case "GALLON" -> "Galón";
+            case "BUCKET" -> "Balde";
+            case "BOX" -> "Caja";
+            case "ROLL" -> "Rollo";
+            case "PAIR" -> "Par";
+            case "SQUARE_METER" -> "m²";
+            case "SHEET" -> "Plancha";
             default -> unit;
         };
     }

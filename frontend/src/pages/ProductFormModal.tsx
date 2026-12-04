@@ -5,7 +5,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
 import { api } from '../api/client'
 import { useCategories } from '../api/hooks'
-import type { Product, ProductInput } from '../api/types'
+import type { Product, ProductInput, Unit } from '../api/types'
 import { Field, Modal } from '../components/ui'
 import { useToast } from '../components/Toast'
 import { applyServerErrors } from '../lib/errors'
@@ -21,7 +21,7 @@ const schema = z.object({
     .refine((v) => v === '' || /^[A-Za-z0-9._-]+$/.test(v), 'Solo letras, números, punto, guion y guion bajo'),
   name: z.string().trim().min(1, 'Ingresa el nombre').max(160, 'El nombre no puede superar los 160 caracteres'),
   categoryId: z.string().min(1, 'Selecciona una categoría'),
-  unit: z.enum(['UNIT', 'KG', 'BAG', 'METER']),
+  unit: z.enum(Object.keys(UNIT_LABELS) as [Unit, ...Unit[]]),
   cost: decimalText(2, 'Ingresa el costo', 'El costo'),
   salePrice: decimalText(2, 'Ingresa el precio de venta', 'El precio'),
   minStock: decimalText(3, 'Ingresa el stock mínimo', 'El stock mínimo'),

@@ -3,7 +3,7 @@ import { useDashboard } from '../api/hooks'
 import { useAuth } from '../auth/AuthContext'
 import { EmptyState, ErrorBox, PageHeader, Spinner, StatusBadge } from '../components/ui'
 import { messageOf } from '../lib/errors'
-import { formatMoney, formatQuantity, UNIT_LABELS } from '../lib/format'
+import { formatMoney, formatQuantity, UNIT_SHORT } from '../lib/format'
 
 const monthName = (isoDate: string) =>
   new Intl.DateTimeFormat('es-PE', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
@@ -75,11 +75,11 @@ function Content({ data }: { data: NonNullable<ReturnType<typeof useDashboard>['
                     {p.name}
                     <br />
                     <span className="muted" style={{ fontWeight: 400, fontSize: '0.85rem' }}>
-                      {p.code} · mínimo {formatQuantity(p.minStock)} {UNIT_LABELS[p.unit]}
+                      {p.code} · mínimo {formatQuantity(p.minStock)} {UNIT_SHORT[p.unit]}
                     </span>
                   </span>
                   <span className="badge badge-low nowrap">
-                    {formatQuantity(p.currentStock)} {UNIT_LABELS[p.unit]}
+                    {formatQuantity(p.currentStock)} {UNIT_SHORT[p.unit]}
                   </span>
                 </li>
               ))}
@@ -137,7 +137,7 @@ function Content({ data }: { data: NonNullable<ReturnType<typeof useDashboard>['
                   <strong>{t.name}</strong>
                   <span className="muted" style={{ display: 'block', fontSize: '0.85rem' }}>
                     {t.code} · en {t.quotationCount} {t.quotationCount === 1 ? 'cotización' : 'cotizaciones'} ·{' '}
-                    {formatQuantity(t.totalQuantity)} {UNIT_LABELS[t.unit]} en total
+                    {formatQuantity(t.totalQuantity)} {UNIT_SHORT[t.unit]} en total
                   </span>
                   <span className="bar" aria-hidden="true">
                     <i style={{ width: `${(t.quotationCount / maxQuoted) * 100}%` }} />

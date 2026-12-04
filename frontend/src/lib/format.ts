@@ -7,7 +7,37 @@ const qty = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 3 })
 export const formatMoney = (value: number) => pen.format(value).replace('S/', 'S/ ').replace(/\s+/g, ' ')
 export const formatQuantity = (value: number) => qty.format(value)
 
-export const UNIT_LABELS: Record<Unit, string> = { UNIT: 'Unidad', KG: 'kg', BAG: 'Bolsa', METER: 'm' }
+/** Nombre completo (desplegables y columnas). */
+export const UNIT_LABELS: Record<Unit, string> = {
+  UNIT: 'Unidad',
+  KG: 'Kilogramo',
+  BAG: 'Bolsa',
+  METER: 'Metro',
+  LITER: 'Litro',
+  GALLON: 'Galón',
+  BUCKET: 'Balde',
+  BOX: 'Caja',
+  ROLL: 'Rollo',
+  PAIR: 'Par',
+  SQUARE_METER: 'Metro cuadrado',
+  SHEET: 'Plancha',
+}
+
+/** Abreviatura para acompañar cantidades: «25 kg», «3 bolsa(s)». */
+export const UNIT_SHORT: Record<Unit, string> = {
+  UNIT: 'u.',
+  KG: 'kg',
+  BAG: 'bolsa(s)',
+  METER: 'm',
+  LITER: 'L',
+  GALLON: 'gal',
+  BUCKET: 'balde(s)',
+  BOX: 'caja(s)',
+  ROLL: 'rollo(s)',
+  PAIR: 'par(es)',
+  SQUARE_METER: 'm²',
+  SHEET: 'plancha(s)',
+}
 
 export const STATUS_LABELS: Record<QuotationStatus, string> = {
   DRAFT: 'Borrador',

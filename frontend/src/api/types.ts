@@ -1,4 +1,16 @@
-export type Unit = 'UNIT' | 'KG' | 'BAG' | 'METER'
+export type Unit =
+  | 'UNIT'
+  | 'KG'
+  | 'BAG'
+  | 'METER'
+  | 'LITER'
+  | 'GALLON'
+  | 'BUCKET'
+  | 'BOX'
+  | 'ROLL'
+  | 'PAIR'
+  | 'SQUARE_METER'
+  | 'SHEET'
 export type MovementType = 'IN' | 'OUT'
 export type MovementReason =
   | 'INITIAL'

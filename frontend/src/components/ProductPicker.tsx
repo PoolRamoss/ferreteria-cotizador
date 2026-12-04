@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useProducts } from '../api/hooks'
 import type { Product } from '../api/types'
-import { formatMoney, formatQuantity, UNIT_LABELS } from '../lib/format'
+import { formatMoney, formatQuantity, UNIT_SHORT } from '../lib/format'
 import { useDebounced } from '../lib/useDebounced'
 
 interface Props {
@@ -67,7 +67,7 @@ export function ProductPicker({ onSelect, excludeIds = [], placeholder = 'Buscar
                   {showPrice && <strong>{formatMoney(p.salePrice)}</strong>}
                   {showPrice && <br />}
                   <span className={p.lowStock ? 'stock-warn' : 'muted'}>
-                    Stock: {formatQuantity(p.currentStock)} {UNIT_LABELS[p.unit]}
+                    Stock: {formatQuantity(p.currentStock)} {UNIT_SHORT[p.unit]}
                   </span>
                 </span>
               </button>

@@ -54,7 +54,7 @@ describe('Dashboard', () => {
     expect(screen.getByText('Cerradura de embutir')).toBeInTheDocument()
     expect(screen.getByText('COT-0007')).toBeInTheDocument()
     expect(screen.getByText('Cemento Portland tipo I')).toBeInTheDocument()
-    expect(screen.getByText(/en 2 cotizaciones · 90 Bolsa en total/)).toBeInTheDocument()
+    expect(screen.getByText(/en 2 cotizaciones · 90 bolsa\(s\) en total/)).toBeInTheDocument()
   })
 
   it('muestra un mensaje claro cuando el servidor falla', async () => {

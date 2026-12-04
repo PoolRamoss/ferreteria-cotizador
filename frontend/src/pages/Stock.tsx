@@ -10,13 +10,7 @@ import { ProductPicker } from '../components/ProductPicker'
 import { useToast } from '../components/Toast'
 import { EmptyState, ErrorBox, Field, PageHeader, Pagination, Spinner } from '../components/ui'
 import { applyServerErrors, messageOf } from '../lib/errors'
-import {
-  formatDateTime,
-  formatQuantity,
-  MANUAL_REASONS,
-  REASON_LABELS,
-  UNIT_LABELS,
-} from '../lib/format'
+import { formatDateTime, formatQuantity, MANUAL_REASONS, REASON_LABELS, UNIT_SHORT } from '../lib/format'
 import { decimalText } from '../lib/validation'
 
 /** Fecha y hora local en el formato de <input type="datetime-local">. */
@@ -57,7 +51,7 @@ export function Stock() {
                 }}
                 title="Registrar entrada de este producto"
               >
-                {p.name} · {formatQuantity(p.currentStock)}/{formatQuantity(p.minStock)} {UNIT_LABELS[p.unit]}
+                {p.name} · {formatQuantity(p.currentStock)}/{formatQuantity(p.minStock)} {UNIT_SHORT[p.unit]}
               </button>
             ))}
           </div>
@@ -111,7 +105,7 @@ function MovementForm({
     }
     if (type === 'OUT' && Number(values.quantity) > product.currentStock) {
       setError('quantity', {
-        message: `Stock insuficiente: disponible ${formatQuantity(product.currentStock)} ${UNIT_LABELS[product.unit]}`,
+        message: `Stock insuficiente: disponible ${formatQuantity(product.currentStock)} ${UNIT_SHORT[product.unit]}`,
       })
       return
     }
@@ -170,7 +164,7 @@ function MovementForm({
               </button>
             </span>
             <span className={product.lowStock ? 'stock-warn' : 'muted'}>
-              Stock actual: {formatQuantity(product.currentStock)} {UNIT_LABELS[product.unit]}
+              Stock actual: {formatQuantity(product.currentStock)} {UNIT_SHORT[product.unit]}
             </span>
           </div>
         ) : (
@@ -186,7 +180,7 @@ function MovementForm({
 
       <div className="form-grid cols-2">
         <Field
-          label={`Cantidad${product ? ` (${UNIT_LABELS[product.unit]})` : ''}`}
+          label={`Cantidad${product ? ` (${UNIT_SHORT[product.unit]})` : ''}`}
           error={errors.quantity?.message}
         >
           <input {...register('quantity')} inputMode="decimal" placeholder="0" />
@@ -314,7 +308,7 @@ function History() {
                       {m.type === 'IN' ? '+' : '−'}
                       {formatQuantity(m.quantity)}
                     </strong>{' '}
-                    <span className="muted">{UNIT_LABELS[m.unit]}</span>
+                    <span className="muted">{UNIT_SHORT[m.unit]}</span>
                   </td>
                   <td data-label="Motivo">{REASON_LABELS[m.reason]}</td>
                   <td data-label="Registró">{m.createdBy ?? '—'}</td>

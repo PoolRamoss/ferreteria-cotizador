@@ -180,4 +180,19 @@ class ProductControllerTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.code").value(code))
                 .andExpect(jsonPath("$.name").value("Renombrado"));
     }
+
+    @Test
+    void everySupportedUnitCanBeUsedAndUnknownOnesAreRejected() throws Exception {
+        long category = firstCategoryId();
+        for (Unit unit : Unit.values()) {
+            create("""
+                    {"name":"Producto en %s","categoryId":%d,"unit":"%s","cost":"1.00","salePrice":"2.00","minStock":"0"}
+                    """.formatted(unit, category, unit))
+                    .andExpect(status().isCreated())
+                    .andExpect(jsonPath("$.unit").value(unit.name()));
+        }
+        create("""
+                {"name":"Unidad inventada","categoryId":%d,"unit":"PARSEC","cost":"1.00","salePrice":"2.00","minStock":"0"}
+                """.formatted(category)).andExpect(status().isBadRequest());
+    }
 }

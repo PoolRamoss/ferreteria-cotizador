@@ -54,7 +54,7 @@ Para detener todo: `Ctrl+C`. Para empezar de cero (borra los datos): `docker com
 
 ## Funciones
 
-- **Productos**: alta, edición y baja con código (**se genera solo** según la categoría, ej. `CEM-004`, aunque puedes escribir el tuyo), nombre, categoría, unidad (unidad, kg, bolsa, metro), costo, precio de venta, stock actual y stock mínimo. Búsqueda por nombre o código y filtros por categoría y por stock bajo.
+- **Productos**: alta, edición y baja con código (**se genera solo** según la categoría, ej. `CEM-004`, aunque puedes escribir el tuyo), nombre, categoría, unidad de medida (unidad, kg, bolsa, metro, litro, galón, balde, caja, rollo, par, m², plancha), costo, precio de venta, stock actual y stock mínimo. Búsqueda por nombre o código y filtros por categoría y por stock bajo.
 - **Control de stock**: entradas y salidas con motivo, nota y fecha. El stock **se calcula a partir de los movimientos** (no se edita a mano), con historial filtrable y **alerta visible de stock bajo**.
 - **Cotizaciones**: cliente (nombre y teléfono), productos con cantidad, **descuento por línea**, **IGV 18 %** y total en soles (S/). Estados: borrador, enviada, aceptada y rechazada.
 - **Aceptar descuenta el stock automáticamente**, en una sola operación: si falta stock en cualquier producto, no se descuenta nada y se indica cuál falta.
@@ -69,6 +69,7 @@ Para detener todo: `Ctrl+C`. Para empezar de cero (borra los datos): `docker com
 |---|---|
 | Totales | `línea = cantidad × precio × (1 − descuento %)` · `subtotal = Σ líneas` · `IGV = 18 % del subtotal` · `total = subtotal + IGV`. Todo con `BigDecimal` y redondeo a 2 decimales (mitad hacia arriba). Los precios de producto no incluyen IGV. |
 | Estados | `Borrador → Enviada → Aceptada / Rechazada`. Solo se edita o elimina un borrador; aceptada y rechazada son finales. |
+| Presentaciones | Cada presentación es su propio producto con su stock y precio (ej. «Pintura látex galón» y «Pintura látex balde 4 gal»). Es lo habitual en ferreterías pequeñas; las conversiones entre presentaciones quedan fuera de esta versión. |
 | Stock | Stock actual = entradas − salidas. Nunca queda en negativo, ni siquiera con operaciones simultáneas (se bloquea la fila del producto durante la salida). |
 | Aceptar | Valida el stock de **todas** las líneas y descuenta todo o nada, dentro de una transacción. Aceptar dos veces la misma cotización no descuenta dos veces. |
 | Historial | Cada línea guarda el nombre y precio del momento: cambiar el catálogo no altera cotizaciones anteriores. |

@@ -9,7 +9,7 @@ import { ProductPicker } from '../components/ProductPicker'
 import { useToast } from '../components/Toast'
 import { ErrorBox, Field, PageHeader, Spinner } from '../components/ui'
 import { messageOf } from '../lib/errors'
-import { formatMoney, formatQuantity, UNIT_LABELS } from '../lib/format'
+import { formatMoney, formatQuantity, UNIT_SHORT } from '../lib/format'
 import { invalidateBusinessData } from '../lib/invalidate'
 import { calculateTotals, lineError } from '../lib/quotationTotals'
 
@@ -175,17 +175,17 @@ function EditorForm({ existing }: { existing?: QuotationDetail }) {
                     <br />
                     <span className="muted">
                       {line.code ? `${line.code} · ` : ''}
-                      {formatMoney(line.unitPrice)} / {UNIT_LABELS[line.unit]}
+                      {formatMoney(line.unitPrice)} / {UNIT_SHORT[line.unit]}
                     </span>
                     {over && (
                       <div className="stock-warn">
-                        Stock disponible: {formatQuantity(line.stock!)} {UNIT_LABELS[line.unit]} (no podrás aceptarla
+                        Stock disponible: {formatQuantity(line.stock!)} {UNIT_SHORT[line.unit]} (no podrás aceptarla
                         hasta reponer)
                       </div>
                     )}
                   </div>
                   <div className="line-inputs">
-                    <Field label={`Cantidad (${UNIT_LABELS[line.unit]})`} error={errors.quantity}>
+                    <Field label={`Cantidad (${UNIT_SHORT[line.unit]})`} error={errors.quantity}>
                       <input
                         inputMode="decimal"
                         value={line.quantity}

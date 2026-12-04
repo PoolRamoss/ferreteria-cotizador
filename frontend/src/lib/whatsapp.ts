@@ -1,10 +1,9 @@
-import type { QuotationDetail, Unit } from '../api/types'
-import { formatDate, formatMoney, formatQuantity } from './format'
+import type { QuotationDetail } from '../api/types'
+import { formatDate, formatMoney, formatQuantity, UNIT_SHORT } from './format'
 
 export const BUSINESS_NAME = 'Ferretería El Constructor'
 const MAX_LINES = 12
 
-const UNIT_SHORT: Record<Unit, string> = { UNIT: 'u.', KG: 'kg', BAG: 'bolsa(s)', METER: 'm' }
 
 /** Deja solo dígitos y agrega el código de Perú (51) a los celulares de 9 dígitos. */
 export function normalizePhone(raw: string): string {
