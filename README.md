@@ -131,7 +131,7 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db
 
 # 2) Backend (Java 21 y Maven) en http://localhost:8080
 cd backend
-DB_PASSWORD=ferreteria_dev_2026 JWT_SECRET=un-secreto-de-al-menos-32-caracteres APP_SEED_DEMO=true mvn spring-boot:run
+DB_PASSWORD=ferreteria_dev_2026 JWT_SECRET=$(openssl rand -hex 32) APP_SEED_DEMO=true mvn spring-boot:run
 
 # 3) Frontend con recarga en caliente (proxy de /api al backend) en http://localhost:5173
 cd frontend
