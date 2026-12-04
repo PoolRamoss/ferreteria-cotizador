@@ -3,7 +3,7 @@ import { useAuth } from './auth/AuthContext'
 import { Layout } from './components/Layout'
 import { Spinner } from './components/ui'
 import { Login } from './pages/Login'
-import { Placeholder } from './pages/Placeholder'
+import { Dashboard } from './pages/Dashboard'
 import { Products } from './pages/Products'
 import { QuotationDetailPage } from './pages/QuotationDetailPage'
 import { QuotationEditor } from './pages/QuotationEditor'
@@ -23,7 +23,7 @@ export function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route element={<Protected />}>
-          <Route index element={<Placeholder title="Panel" />} />
+          <Route index element={<Dashboard />} />
           <Route path="productos" element={<Products />} />
           <Route path="stock" element={<Stock />} />
           <Route path="cotizaciones" element={<Quotations />} />

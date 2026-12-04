@@ -2,7 +2,14 @@ import { useEffect, type ReactNode } from 'react'
 import type { QuotationStatus } from '../api/types'
 import { STATUS_LABELS } from '../lib/format'
 
+function useDocumentTitle(title: string) {
+  useEffect(() => {
+    document.title = `${title} · Cotizador de Ferretería`
+  }, [title])
+}
+
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
+  useDocumentTitle(title)
   return (
     <div className="page-header">
       <div>
