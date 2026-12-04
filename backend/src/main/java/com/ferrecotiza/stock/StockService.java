@@ -74,7 +74,7 @@ public class StockService {
      * Aplica un movimiento sobre un producto ya bloqueado. Las salidas fallan con 409
      * si el stock disponible no alcanza.
      */
-    StockMovement apply(Product lockedProduct, MovementType type, BigDecimal quantity, MovementReason reason,
+    public StockMovement apply(Product lockedProduct, MovementType type, BigDecimal quantity, MovementReason reason,
                         String note, String referenceType, Long referenceId, Instant when, AppUser user) {
         if (type == MovementType.OUT) {
             BigDecimal available = movements.currentStock(lockedProduct.getId());
@@ -86,6 +86,12 @@ public class StockService {
         }
         return movements.saveAndFlush(new StockMovement(lockedProduct, type, quantity, reason, note,
                 referenceType, referenceId, when, user));
+    }
+
+    /** Stock disponible hoy (entradas − salidas). */
+    @Transactional(readOnly = true)
+    public BigDecimal available(Long productId) {
+        return movements.currentStock(productId);
     }
 
     @Transactional(readOnly = true)
