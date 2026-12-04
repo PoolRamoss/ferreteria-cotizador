@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDate, formatMoney, formatQuantity } from './format'
+import { formatDate, formatDateTime, formatMoney, formatQuantity } from './format'
 
 describe('format', () => {
   it('formatea soles con separador de miles y dos decimales', () => {
@@ -15,5 +15,9 @@ describe('format', () => {
   it('formatea fechas ISO sin desfase de zona horaria', () => {
     expect(formatDate('2026-12-04')).toBe('04/12/2026')
     expect(formatDate('2026-01-01T00:00:00Z')).toBe('01/01/2026')
+  })
+
+  it('formatea fecha y hora en la zona horaria de Lima', () => {
+    expect(formatDateTime('2026-12-04T15:30:00Z')).toBe('04/12/2026 10:30')
   })
 })

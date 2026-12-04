@@ -39,6 +39,14 @@ export const formatDate = (iso: string) => {
 }
 
 export const formatDateTime = (iso: string) =>
-  new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Lima' }).format(
-    new Date(iso),
-  )
+  new Intl.DateTimeFormat('es-PE', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'America/Lima',
+  })
+    .format(new Date(iso))
+    .replace(',', '')
