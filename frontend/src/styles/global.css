@@ -226,8 +226,9 @@ table.table { width: 100%; border-collapse: collapse; }
 .line-card:last-child { border-bottom: 0; }
 .line-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .line-total { text-align: right; font-weight: 800; }
+.line-card > .btn { justify-self: end; }
 @media (min-width: 760px) {
-  .line-card { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) 110px 36px; align-items: center; }
+  .line-card { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) 110px 76px; align-items: center; }
   .line-total { min-width: 110px; }
 }
 .stock-warn { font-size: 0.8rem; color: var(--danger); font-weight: 600; }
