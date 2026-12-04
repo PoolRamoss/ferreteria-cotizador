@@ -13,12 +13,12 @@ import { UNIT_LABELS } from '../lib/format'
 import { decimalText, optionalDecimalText } from '../lib/validation'
 
 const schema = z.object({
+  // Opcional: si queda vacío, el servidor genera uno con el prefijo de la categoría (ej. CEM-004).
   code: z
     .string()
     .trim()
-    .min(1, 'Ingresa el código')
     .max(30, 'El código no puede superar los 30 caracteres')
-    .regex(/^[A-Za-z0-9._-]+$/, 'Solo letras, números, punto, guion y guion bajo'),
+    .refine((v) => v === '' || /^[A-Za-z0-9._-]+$/.test(v), 'Solo letras, números, punto, guion y guion bajo'),
   name: z.string().trim().min(1, 'Ingresa el nombre').max(160, 'El nombre no puede superar los 160 caracteres'),
   categoryId: z.string().min(1, 'Selecciona una categoría'),
   unit: z.enum(['UNIT', 'KG', 'BAG', 'METER']),
@@ -67,7 +67,7 @@ export function ProductFormModal({ product, onClose }: { product?: Product; onCl
   async function submit(values: FormValues) {
     setServerError(undefined)
     const body: ProductInput = {
-      code: values.code.trim(),
+      code: values.code.trim() || undefined,
       name: values.name.trim(),
       categoryId: Number(values.categoryId),
       unit: values.unit,
@@ -77,12 +77,13 @@ export function ProductFormModal({ product, onClose }: { product?: Product; onCl
     }
     if (!editing && values.initialStock) body.initialStock = values.initialStock
     try {
-      if (product) await api(`/products/${product.id}`, { method: 'PUT', body })
-      else await api('/products', { method: 'POST', body })
+      const saved = product
+        ? await api<Product>(`/products/${product.id}`, { method: 'PUT', body })
+        : await api<Product>('/products', { method: 'POST', body })
       await queryClient.invalidateQueries({ queryKey: ['products'] })
       queryClient.invalidateQueries({ queryKey: ['stock-low'] })
       queryClient.invalidateQueries({ queryKey: ['dashboard'] })
-      toast.success(editing ? 'Producto actualizado' : 'Producto creado')
+      toast.success(editing ? 'Producto actualizado' : `Producto creado con código ${saved.code}`)
       onClose()
     } catch (error) {
       setServerError(applyServerErrors(error, setError, FIELDS))
@@ -110,8 +111,19 @@ export function ProductFormModal({ product, onClose }: { product?: Product; onCl
             {serverError}
           </div>
         )}
-        <Field label="Código" error={errors.code?.message}>
-          <input {...register('code')} placeholder="CEM-001" autoComplete="off" />
+        <Field
+          label={editing ? 'Código' : 'Código (opcional)'}
+          error={errors.code?.message}
+          hint={editing ? undefined : 'Déjalo vacío y se genera solo según la categoría (ej. CEM-004)'}
+        >
+          <input
+            {...register('code')}
+            placeholder={editing ? undefined : 'Automático'}
+            autoComplete="off"
+            readOnly={editing}
+            aria-readonly={editing}
+            style={editing ? { background: 'var(--bg)' } : undefined}
+          />
         </Field>
         <Field label="Categoría" error={errors.categoryId?.message}>
           <select {...register('categoryId')}>

@@ -48,7 +48,7 @@ export interface Product {
 }
 
 export interface ProductInput {
-  code: string
+  code?: string
   name: string
   categoryId: number
   unit: Unit

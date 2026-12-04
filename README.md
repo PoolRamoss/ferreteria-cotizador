@@ -54,7 +54,7 @@ Para detener todo: `Ctrl+C`. Para empezar de cero (borra los datos): `docker com
 
 ## Funciones
 
-- **Productos**: alta, edición y baja con código, nombre, categoría, unidad (unidad, kg, bolsa, metro), costo, precio de venta, stock actual y stock mínimo. Búsqueda por nombre o código y filtros por categoría y por stock bajo.
+- **Productos**: alta, edición y baja con código (**se genera solo** según la categoría, ej. `CEM-004`, aunque puedes escribir el tuyo), nombre, categoría, unidad (unidad, kg, bolsa, metro), costo, precio de venta, stock actual y stock mínimo. Búsqueda por nombre o código y filtros por categoría y por stock bajo.
 - **Control de stock**: entradas y salidas con motivo, nota y fecha. El stock **se calcula a partir de los movimientos** (no se edita a mano), con historial filtrable y **alerta visible de stock bajo**.
 - **Cotizaciones**: cliente (nombre y teléfono), productos con cantidad, **descuento por línea**, **IGV 18 %** y total en soles (S/). Estados: borrador, enviada, aceptada y rechazada.
 - **Aceptar descuenta el stock automáticamente**, en una sola operación: si falta stock en cualquier producto, no se descuenta nada y se indica cuál falta.
