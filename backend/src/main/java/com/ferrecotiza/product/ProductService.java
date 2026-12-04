@@ -55,11 +55,13 @@ public class ProductService {
 
     @Transactional
     public ProductResponse create(ProductRequest request, String userEmail) {
-        String code = normalizeCode(request.code());
+        boolean generate = request.code() == null || request.code().isBlank();
+        Category category = generate ? findCategoryForUpdate(request.categoryId()) : findCategory(request.categoryId());
+        String code = generate ? generateCode(category) : normalizeCode(request.code());
         if (products.existsByCodeIgnoreCase(code)) {
             throw duplicateCode(code);
         }
-        Product product = new Product(code, request.name().trim(), findCategory(request.categoryId()),
+        Product product = new Product(code, request.name().trim(), category,
                 request.unit(), request.cost(), request.salePrice(), request.minStock());
         products.saveAndFlush(product);
         stockService.registerInitial(product, request.initialStock(), userEmail);
@@ -69,7 +71,9 @@ public class ProductService {
     @Transactional
     public ProductResponse update(Long id, ProductRequest request) {
         Product product = find(id);
-        String code = normalizeCode(request.code());
+        String code = request.code() == null || request.code().isBlank()
+                ? product.getCode()
+                : normalizeCode(request.code());
         if (products.existsByCodeIgnoreCaseAndIdNot(code, id)) {
             throw duplicateCode(code);
         }
@@ -94,6 +98,17 @@ public class ProductService {
     private Category findCategory(Long id) {
         return categories.findById(id)
                 .orElseThrow(() -> new ConflictException("La categoría seleccionada no existe", "categoryId"));
+    }
+
+    private Category findCategoryForUpdate(Long id) {
+        return categories.findByIdForUpdate(id)
+                .orElseThrow(() -> new ConflictException("La categoría seleccionada no existe", "categoryId"));
+    }
+
+    /** Siguiente código libre de la categoría: PREFIJO-001, PREFIJO-002... */
+    private String generateCode(Category category) {
+        int next = products.maxCodeNumber(category.getCodePrefix()) + 1;
+        return "%s-%03d".formatted(category.getCodePrefix(), next);
     }
 
     private static String normalizeCode(String code) {

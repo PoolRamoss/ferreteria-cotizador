@@ -15,7 +15,7 @@ public final class ProductDtos {
     }
 
     public record ProductRequest(
-            @NotBlank(message = "Ingresa el código")
+            /** Opcional: si se omite, el servidor genera uno con el prefijo de la categoría (ej. CEM-004). */
             @Size(max = 30, message = "El código no puede superar los 30 caracteres")
             @Pattern(regexp = "^[A-Za-z0-9._-]*$", message = "El código solo admite letras, números, punto, guion y guion bajo")
             String code,

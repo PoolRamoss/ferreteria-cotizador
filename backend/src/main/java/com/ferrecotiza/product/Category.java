@@ -18,13 +18,18 @@ public class Category {
     @Column(nullable = false, unique = true)
     private String name;
 
+    @Column(name = "code_prefix", nullable = false, unique = true)
+    private String codePrefix;
+
     protected Category() {
     }
 
-    public Category(String name) {
+    public Category(String name, String codePrefix) {
         this.name = name;
+        this.codePrefix = codePrefix;
     }
 
     public Long getId() { return id; }
     public String getName() { return name; }
+    public String getCodePrefix() { return codePrefix; }
 }
