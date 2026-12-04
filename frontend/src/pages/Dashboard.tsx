@@ -40,7 +40,7 @@ function Content({ data }: { data: NonNullable<ReturnType<typeof useDashboard>['
     <div className="stack">
       <div className="grid grid-3">
         <div className="card stat accent">
-          <span className="label">Ventas del mes</span>
+          <span className="label">Ventas del mes (con IGV)</span>
           <span className="value">{formatMoney(sales.total)}</span>
           <span className="sub">
             {sales.quotationCount} {sales.quotationCount === 1 ? 'cotización aceptada' : 'cotizaciones aceptadas'} en{' '}
@@ -66,7 +66,7 @@ function Content({ data }: { data: NonNullable<ReturnType<typeof useDashboard>['
             <Link to="/stock">Ir a Stock →</Link>
           </div>
           {lowStock.items.length === 0 ? (
-            <EmptyState title="Todo en orden" hint="Ningún producto está por debajo de su stock mínimo." />
+            <EmptyState title="Todo en orden" hint="Ningún producto llegó a su stock mínimo." />
           ) : (
             <ul className="list">
               {lowStock.items.map((p) => (

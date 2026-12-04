@@ -6,7 +6,7 @@ import type { Product } from '../api/types'
 import { useToast } from '../components/Toast'
 import { ConfirmDialog, EmptyState, ErrorBox, PageHeader, Pagination, Spinner } from '../components/ui'
 import { messageOf } from '../lib/errors'
-import { formatMoney, formatQuantity, UNIT_LABELS } from '../lib/format'
+import { formatMoney, formatQuantity, UNIT_LABELS, UNIT_SHORT } from '../lib/format'
 import { useDebounced } from '../lib/useDebounced'
 import { ProductFormModal } from './ProductFormModal'
 
@@ -138,7 +138,7 @@ export function Products() {
                       {formatQuantity(p.currentStock)}{' '}
                       <span className="muted">/ mín. {formatQuantity(p.minStock)}</span>
                     </span>{' '}
-                    {p.lowStock ? <span className="badge badge-low">Stock bajo</span> : <span className="badge badge-ok">OK</span>}
+                    {p.currentStock <= 0 ? <span className="badge badge-low">Agotado</span> : p.lowStock ? <span className="badge badge-low">Stock bajo</span> : <span className="badge badge-ok">OK</span>}
                   </td>
                   <td className="actions">
                     <button className="btn btn-sm" onClick={() => setEditing(p)}>
@@ -160,7 +160,11 @@ export function Products() {
       {deleting && (
         <ConfirmDialog
           title="Eliminar producto"
-          message={`¿Dar de baja «${deleting.name}»? Dejará de aparecer en el catálogo; su historial de movimientos y cotizaciones se conserva.`}
+          message={`¿Dar de baja «${deleting.name}»? Dejará de aparecer en el catálogo; su historial de movimientos y cotizaciones se conserva.${
+            deleting.currentStock > 0
+              ? ` Ojo: aún tiene ${formatQuantity(deleting.currentStock)} ${UNIT_SHORT[deleting.unit]} en stock.`
+              : ''
+          }`}
           confirmLabel="Eliminar"
           danger
           busy={remove.isPending}

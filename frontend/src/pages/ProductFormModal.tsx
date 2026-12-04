@@ -149,7 +149,7 @@ export function ProductFormModal({ product, onClose }: { product?: Product; onCl
             ))}
           </select>
         </Field>
-        <Field label="Stock mínimo" error={errors.minStock?.message} hint="Debajo de este valor se muestra la alerta">
+        <Field label="Stock mínimo" error={errors.minStock?.message} hint="Se avisa cuando el stock llegue a este valor o menos (0 = solo avisar al agotarse)">
           <input {...register('minStock')} inputMode="decimal" />
         </Field>
         <Field label="Costo (S/)" error={errors.cost?.message}>

@@ -211,7 +211,7 @@ export function QuotationDetailPage() {
           title="Aceptar cotización"
           message={`Se aceptará la cotización ${q.number} y se descontará automáticamente el stock de ${stockLines} ${
             stockLines === 1 ? 'producto' : 'productos'
-          }. Esta acción no se puede deshacer.`}
+          }. No se puede deshacer; si te equivocas, repón el stock con una entrada «Devolución de cliente» en la pestaña Stock.`}
           confirmLabel="Aceptar y descontar stock"
           busy={run.isPending}
           onConfirm={() => run.mutate('accept')}
