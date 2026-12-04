@@ -4,6 +4,7 @@ import com.ferrecotiza.common.ConflictException;
 import com.ferrecotiza.common.NotFoundException;
 import com.ferrecotiza.product.ProductDtos.ProductRequest;
 import com.ferrecotiza.product.ProductDtos.ProductResponse;
+import com.ferrecotiza.stock.StockService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -21,11 +22,14 @@ public class ProductService {
     private final ProductRepository products;
     private final CategoryRepository categories;
     private final ProductStockRepository stocks;
+    private final StockService stockService;
 
-    public ProductService(ProductRepository products, CategoryRepository categories, ProductStockRepository stocks) {
+    public ProductService(ProductRepository products, CategoryRepository categories,
+                          ProductStockRepository stocks, StockService stockService) {
         this.products = products;
         this.categories = categories;
         this.stocks = stocks;
+        this.stockService = stockService;
     }
 
     @Transactional(readOnly = true)
@@ -50,7 +54,7 @@ public class ProductService {
     }
 
     @Transactional
-    public ProductResponse create(ProductRequest request) {
+    public ProductResponse create(ProductRequest request, String userEmail) {
         String code = normalizeCode(request.code());
         if (products.existsByCodeIgnoreCase(code)) {
             throw duplicateCode(code);
@@ -58,6 +62,7 @@ public class ProductService {
         Product product = new Product(code, request.name().trim(), findCategory(request.categoryId()),
                 request.unit(), request.cost(), request.salePrice(), request.minStock());
         products.saveAndFlush(product);
+        stockService.registerInitial(product, request.initialStock(), userEmail);
         return toResponse(product);
     }
 

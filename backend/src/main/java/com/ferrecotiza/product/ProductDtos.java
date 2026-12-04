@@ -43,7 +43,12 @@ public final class ProductDtos {
             @NotNull(message = "Ingresa el stock mínimo")
             @DecimalMin(value = "0", message = "El stock mínimo no puede ser negativo")
             @Digits(integer = 9, fraction = 3, message = "El stock mínimo admite hasta 3 decimales")
-            BigDecimal minStock) {
+            BigDecimal minStock,
+
+            /** Solo se usa al crear: genera un movimiento de entrada con motivo INITIAL. */
+            @DecimalMin(value = "0", message = "El stock inicial no puede ser negativo")
+            @Digits(integer = 9, fraction = 3, message = "El stock inicial admite hasta 3 decimales")
+            BigDecimal initialStock) {
     }
 
     public record ProductResponse(
