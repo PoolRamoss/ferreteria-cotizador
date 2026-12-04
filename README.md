@@ -39,18 +39,17 @@ Para detener todo: `Ctrl+C`. Para empezar de cero (borra los datos): `docker com
 
 ## Capturas
 
-<!-- Agrega tus capturas en docs/capturas/ y reemplaza cada marcador por la imagen, por ejemplo:
-![Panel](docs/capturas/panel.png) -->
-
 | Panel | Cotización |
 |---|---|
-| 📷 _Pendiente: `docs/capturas/panel.png`_ | 📷 _Pendiente: `docs/capturas/cotizacion.png`_ |
+| ![Panel con ventas del mes, stock bajo y cotizaciones pendientes](docs/capturas/panel.png) | ![Detalle de una cotización con totales, WhatsApp y PDF](docs/capturas/cotizacion.png) |
 
-| Productos y stock | En el celular |
+| Productos | Stock |
 |---|---|
-| 📷 _Pendiente: `docs/capturas/stock.png`_ | 📷 _Pendiente: `docs/capturas/movil.png`_ |
+| ![Catálogo de productos con alertas de stock](docs/capturas/productos.png) | ![Registro de entradas y salidas de stock](docs/capturas/stock.png) |
 
-📷 _Pendiente: GIF del flujo completo (cotizar → aceptar → stock descontado) en `docs/capturas/flujo.gif`_
+| En el celular |
+|---|
+| <img src="docs/capturas/movil.png" alt="Panel en el celular con navegación inferior" width="300"> |
 
 ## Funciones
 
