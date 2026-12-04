@@ -1,0 +1,6 @@
+# Solo para desarrollo local: publica PostgreSQL en 127.0.0.1 para correr el backend desde el IDE o con Maven.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db
+services:
+  db:
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
