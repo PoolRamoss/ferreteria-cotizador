@@ -34,14 +34,18 @@ class StockTest extends AbstractIntegrationTest {
     @Autowired StockService stockService;
 
     private long createProduct(String minStock, String initialStock) throws Exception {
+        return createProduct("KG", minStock, initialStock);
+    }
+
+    private long createProduct(String unit, String minStock, String initialStock) throws Exception {
         String code = "S-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
         String initial = initialStock == null ? "" : ",\"initialStock\":\"" + initialStock + "\"";
         String json = mvc.perform(post("/api/products").header("Authorization", bearer())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"code":"%s","name":"Producto %s","categoryId":1,"unit":"UNIT","cost":"10.00",
+                                {"code":"%s","name":"Producto %s","categoryId":1,"unit":"%s","cost":"10.00",
                                  "salePrice":"15.00","minStock":"%s"%s}
-                                """.formatted(code, code, minStock, initial)))
+                                """.formatted(code, code, unit, minStock, initial)))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         return ((Number) JsonPath.read(json, "$.id")).longValue();
@@ -116,6 +120,35 @@ class StockTest extends AbstractIntegrationTest {
         movement(id, "IN", "1", "PURCHASE", future).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors.occurredAt").value("La fecha no puede estar en el futuro"));
         movement(999999, "IN", "1", "PURCHASE", null).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void onlyMeasuredUnitsAcceptFractionalQuantities() throws Exception {
+        long whole = createProduct("UNIT", "0", "10");
+        movement(whole, "IN", "1.5", "PURCHASE", null)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.quantity").value(org.hamcrest.Matchers.containsString("enteras")));
+        movement(whole, "IN", "2.0", "PURCHASE", null).andExpect(status().isCreated());
+
+        String code = "K-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        String json = mvc.perform(post("/api/products").header("Authorization", bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"code":"%s","name":"Clavos %s","categoryId":1,"unit":"KG","cost":"4.00",
+                                 "salePrice":"6.00","minStock":"0","initialStock":"2.5"}
+                                """.formatted(code, code)))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        long kg = ((Number) JsonPath.read(json, "$.id")).longValue();
+        movement(kg, "OUT", "0.75", "DIRECT_SALE", null).andExpect(status().isCreated());
+
+        mvc.perform(post("/api/products").header("Authorization", bearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"Cerradura %s","categoryId":1,"unit":"UNIT","cost":"4.00",
+                                 "salePrice":"6.00","minStock":"0","initialStock":"2.5"}
+                                """.formatted(code)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.initialStock").exists());
     }
 
     @Test

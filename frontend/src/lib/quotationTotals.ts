@@ -61,12 +61,13 @@ export function calculateTotals(lines: LineInput[]): Totals {
 }
 
 /** Mensaje de error para una cantidad o descuento, o undefined si es válido. */
-export function lineError(line: LineInput): { quantity?: string; discount?: string } {
+export function lineError(line: LineInput, wholeOnly = false): { quantity?: string; discount?: string } {
   const errors: { quantity?: string; discount?: string } = {}
   const quantity = toScaled(line.quantity, 3)
   if (line.quantity.trim() === '') errors.quantity = 'Ingresa la cantidad'
   else if (quantity === null) errors.quantity = 'Hasta 3 decimales'
   else if (quantity === 0n) errors.quantity = 'Debe ser mayor a 0'
+  else if (wholeOnly && quantity % 1000n !== 0n) errors.quantity = 'Solo cantidades enteras'
   const discount = toScaled(line.discountPct === '' ? '0' : line.discountPct, 2)
   if (discount === null) errors.discount = 'Número válido'
   else if (discount > 10000n) errors.discount = 'Máximo 100 %'

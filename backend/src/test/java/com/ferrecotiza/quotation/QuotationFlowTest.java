@@ -47,7 +47,7 @@ class QuotationFlowTest extends AbstractIntegrationTest {
         String json = mvc.perform(post("/api/products").header("Authorization", bearer())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"code":"%s","name":"Producto %s","categoryId":1,"unit":"UNIT","cost":"1.00",
+                                {"code":"%s","name":"Producto %s","categoryId":1,"unit":"KG","cost":"1.00",
                                  "salePrice":"%s","minStock":"0","initialStock":"%s"}
                                 """.formatted(code, code, price, initialStock)))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();

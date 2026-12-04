@@ -39,6 +39,9 @@ export const UNIT_SHORT: Record<Unit, string> = {
   SHEET: 'plancha(s)',
 }
 
+/** Solo lo que se mide admite decimales (debe coincidir con Unit.allowsDecimals del servidor). */
+export const allowsDecimals = (unit: Unit) => ['KG', 'METER', 'LITER', 'SQUARE_METER'].includes(unit)
+
 export const STATUS_LABELS: Record<QuotationStatus, string> = {
   DRAFT: 'Borrador',
   SENT: 'Enviada',

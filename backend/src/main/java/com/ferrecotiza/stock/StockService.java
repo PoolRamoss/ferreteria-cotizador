@@ -53,6 +53,7 @@ public class StockService {
         validate(request);
         Product product = products.findActiveForUpdate(request.productId())
                 .orElseThrow(() -> new NotFoundException("El producto no existe"));
+        requireWholeIfNeeded(product, request.quantity(), "quantity");
         Instant when = request.occurredAt() != null ? request.occurredAt() : clock.instant();
         String note = request.note() == null || request.note().isBlank() ? null : request.note().trim();
         StockMovement saved = apply(product, request.type(), request.quantity(), request.reason(), note,
@@ -66,6 +67,7 @@ public class StockService {
         if (quantity == null || quantity.signum() <= 0) {
             return;
         }
+        requireWholeIfNeeded(product, quantity, "initialStock");
         apply(product, MovementType.IN, quantity, MovementReason.INITIAL, null, null, null,
                 clock.instant(), findUser(userEmail));
     }
@@ -116,6 +118,13 @@ public class StockService {
             return cb.and(predicates.toArray(Predicate[]::new));
         };
         return movements.findAll(spec, pageable).map(this::toResponse);
+    }
+
+    private static void requireWholeIfNeeded(Product product, BigDecimal quantity, String field) {
+        if (!product.getUnit().accepts(quantity)) {
+            throw new InvalidRequestException(field, "«" + product.getName()
+                    + "» solo admite cantidades enteras (no se vende fraccionado)");
+        }
     }
 
     private void validate(MovementRequest request) {

@@ -70,6 +70,8 @@ Para detener todo: `Ctrl+C`. Para empezar de cero (borra los datos): `docker com
 | Totales | `línea = cantidad × precio × (1 − descuento %)` · `subtotal = Σ líneas` · `IGV = 18 % del subtotal` · `total = subtotal + IGV`. Todo con `BigDecimal` y redondeo a 2 decimales (mitad hacia arriba). Los precios de producto no incluyen IGV. |
 | Estados | `Borrador → Enviada → Aceptada / Rechazada`. Solo se edita o elimina un borrador; aceptada y rechazada son finales. |
 | Presentaciones | Cada presentación es su propio producto con su stock y precio (ej. «Pintura látex galón» y «Pintura látex balde 4 gal»). Es lo habitual en ferreterías pequeñas; las conversiones entre presentaciones quedan fuera de esta versión. |
+| Cantidades | Solo kg, metro, litro y m² admiten decimales; el resto (unidad, bolsa, caja, par, rollo, galón, balde, plancha) va en enteros, en cotizaciones y movimientos. |
+| Ventas del mes | Suma las cotizaciones **aceptadas** del mes (con IGV). Las salidas por venta directa descuentan stock pero no tienen precio, así que no entran en este total. |
 | Stock | Stock actual = entradas − salidas. Nunca queda en negativo, ni siquiera con operaciones simultáneas (se bloquea la fila del producto durante la salida). |
 | Aceptar | Valida el stock de **todas** las líneas y descuenta todo o nada, dentro de una transacción. Aceptar dos veces la misma cotización no descuenta dos veces. |
 | Historial | Cada línea guarda el nombre y precio del momento: cambiar el catálogo no altera cotizaciones anteriores. |

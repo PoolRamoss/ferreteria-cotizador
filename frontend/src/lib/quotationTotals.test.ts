@@ -54,6 +54,9 @@ describe('validación de líneas', () => {
     expect(lineError(line(10, '0')).quantity).toBe('Debe ser mayor a 0')
     expect(lineError(line(10, '1.2345')).quantity).toBe('Hasta 3 decimales')
     expect(lineError(line(10, '2.5'))).toEqual({})
+    expect(lineError(line(10, '2.5'), true).quantity).toBe('Solo cantidades enteras')
+    expect(lineError(line(10, '3'), true)).toEqual({})
+    expect(lineError(line(10, '3.000'), true)).toEqual({})
   })
 
   it('el descuento debe estar entre 0 y 100', () => {

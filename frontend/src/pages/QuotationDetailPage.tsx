@@ -191,10 +191,10 @@ export function QuotationDetailPage() {
           {pending && (
             <>
               <button className="btn btn-accent" onClick={() => setConfirm('accept')}>
-                Aceptar
+                Cliente aceptó
               </button>
               <button className="btn" onClick={() => setConfirm('reject')}>
-                Rechazar
+                Cliente rechazó
               </button>
             </>
           )}
@@ -208,11 +208,11 @@ export function QuotationDetailPage() {
 
       {confirm === 'accept' && (
         <ConfirmDialog
-          title="Aceptar cotización"
+          title="Cliente aceptó la cotización"
           message={`Se aceptará la cotización ${q.number} y se descontará automáticamente el stock de ${stockLines} ${
             stockLines === 1 ? 'producto' : 'productos'
           }. No se puede deshacer; si te equivocas, repón el stock con una entrada «Devolución de cliente» en la pestaña Stock.`}
-          confirmLabel="Aceptar y descontar stock"
+          confirmLabel="Sí, aceptó: descontar stock"
           busy={run.isPending}
           onConfirm={() => run.mutate('accept')}
           onCancel={() => setConfirm(null)}
@@ -220,9 +220,9 @@ export function QuotationDetailPage() {
       )}
       {confirm === 'reject' && (
         <ConfirmDialog
-          title="Rechazar cotización"
+          title="Cliente rechazó la cotización"
           message={`¿Marcar la cotización ${q.number} como rechazada? No se modificará el stock.`}
-          confirmLabel="Rechazar"
+          confirmLabel="Sí, la rechazó"
           danger
           busy={run.isPending}
           onConfirm={() => run.mutate('reject')}

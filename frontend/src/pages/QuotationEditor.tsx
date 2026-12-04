@@ -9,7 +9,7 @@ import { ProductPicker } from '../components/ProductPicker'
 import { useToast } from '../components/Toast'
 import { ErrorBox, Field, PageHeader, Spinner } from '../components/ui'
 import { messageOf } from '../lib/errors'
-import { formatMoney, formatQuantity, UNIT_SHORT } from '../lib/format'
+import { allowsDecimals, formatMoney, formatQuantity, UNIT_SHORT } from '../lib/format'
 import { invalidateBusinessData } from '../lib/invalidate'
 import { calculateTotals, lineError } from '../lib/quotationTotals'
 
@@ -82,13 +82,14 @@ function EditorForm({ existing }: { existing?: QuotationDetail }) {
   const [submitted, setSubmitted] = useState(false)
   const [serverError, setServerError] = useState<string[]>()
   const [busy, setBusy] = useState(false)
+  const [justAdded, setJustAdded] = useState<number>()
 
   useEffect(() => {
     document.title = existing ? `Editar ${existing.number}` : 'Nueva cotización'
   }, [existing])
 
   const totals = useMemo(() => calculateTotals(lines), [lines])
-  const lineErrors = lines.map(lineError)
+  const lineErrors = lines.map((l) => lineError(l, !allowsDecimals(l.unit)))
   const hasLineErrors = lineErrors.some((e) => e.quantity || e.discount)
   const customerError = submitted && !customer ? 'Selecciona un cliente' : undefined
   const itemsError = submitted && lines.length === 0 ? 'Agrega al menos un producto' : undefined
@@ -154,7 +155,10 @@ function EditorForm({ existing }: { existing?: QuotationDetail }) {
           <Field label="Agregar producto" error={itemsError}>
             <ProductPicker
               excludeIds={lines.map((l) => l.productId)}
-              onSelect={(p) => setLines((current) => [...current, fromProduct(p)])}
+              onSelect={(p) => {
+                setLines((current) => [...current, fromProduct(p)])
+                setJustAdded(p.id)
+              }}
             />
           </Field>
 
@@ -188,6 +192,8 @@ function EditorForm({ existing }: { existing?: QuotationDetail }) {
                     <Field label={`Cantidad (${UNIT_SHORT[line.unit]})`} error={errors.quantity}>
                       <input
                         inputMode="decimal"
+                        autoFocus={line.productId === justAdded}
+                        onFocus={(e) => e.target.select()}
                         value={line.quantity}
                         onChange={(e) => update(index, { quantity: e.target.value })}
                       />

@@ -180,6 +180,14 @@ public class QuotationService {
             }
         }
 
+        for (ItemRequest item : requested) {
+            Product product = byId.get(item.productId());
+            if (!product.getUnit().accepts(item.quantity())) {
+                throw new InvalidRequestException("items", "«" + product.getName()
+                        + "» solo admite cantidades enteras (no se vende fraccionado)");
+            }
+        }
+
         List<QuotationCalculator.Line> lines = new ArrayList<>();
         for (ItemRequest item : requested) {
             lines.add(new QuotationCalculator.Line(byId.get(item.productId()).getSalePrice(),

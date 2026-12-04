@@ -10,7 +10,7 @@ import { ProductPicker } from '../components/ProductPicker'
 import { useToast } from '../components/Toast'
 import { EmptyState, ErrorBox, Field, PageHeader, Pagination, Spinner } from '../components/ui'
 import { applyServerErrors, messageOf } from '../lib/errors'
-import { formatDateTime, formatQuantity, MANUAL_REASONS, REASON_LABELS, UNIT_SHORT } from '../lib/format'
+import { allowsDecimals, formatDateTime, formatQuantity, MANUAL_REASONS, REASON_LABELS, UNIT_SHORT } from '../lib/format'
 import { decimalText } from '../lib/validation'
 
 /** Fecha y hora local en el formato de <input type="datetime-local">. */
@@ -101,6 +101,10 @@ function MovementForm({
     setServerError(undefined)
     if (!product) {
       setProductError('Selecciona un producto')
+      return
+    }
+    if (!allowsDecimals(product.unit) && Number(values.quantity) % 1 !== 0) {
+      setError('quantity', { message: 'Este producto solo admite cantidades enteras' })
       return
     }
     if (type === 'OUT' && Number(values.quantity) > product.currentStock) {
