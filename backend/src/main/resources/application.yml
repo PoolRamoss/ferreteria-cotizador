@@ -35,6 +35,13 @@ app:
     # Obligatorio: mínimo 32 caracteres. Se define con la variable JWT_SECRET.
     secret: ${JWT_SECRET}
     expiration-hours: 8
+  business:
+    # Datos ficticios que aparecen en el encabezado del PDF
+    name: Ferretería El Constructor
+    tagline: Materiales de construcción y herramientas
+    ruc: "20000000001"
+    address: Av. Los Andes 123, Lima
+    phone: "(01) 555-0100"
   seed:
     demo: ${APP_SEED_DEMO:false}
 

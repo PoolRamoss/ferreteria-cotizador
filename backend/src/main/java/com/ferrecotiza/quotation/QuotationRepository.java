@@ -11,6 +11,10 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 public interface QuotationRepository extends JpaRepository<Quotation, Long>, JpaSpecificationExecutor<Quotation> {
@@ -23,6 +27,23 @@ public interface QuotationRepository extends JpaRepository<Quotation, Long>, Jpa
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select q from Quotation q where q.id = :id")
     Optional<Quotation> findByIdForUpdate(@Param("id") Long id);
+
+    @EntityGraph(attributePaths = "customer")
+    List<Quotation> findTop5ByStatusInOrderByCreatedAtDescIdDesc(Collection<QuotationStatus> statuses);
+
+    long countByStatusIn(Collection<QuotationStatus> statuses);
+
+    @Query("select coalesce(sum(q.total), 0) from Quotation q where q.status in :statuses")
+    BigDecimal sumTotalByStatusIn(@Param("statuses") Collection<QuotationStatus> statuses);
+
+    long countByStatusAndAcceptedAtGreaterThanEqualAndAcceptedAtLessThan(QuotationStatus status, Instant from, Instant to);
+
+    @Query("""
+            select coalesce(sum(q.total), 0) from Quotation q
+            where q.status = com.ferrecotiza.quotation.QuotationStatus.ACCEPTED
+              and q.acceptedAt >= :from and q.acceptedAt < :to
+            """)
+    BigDecimal sumAcceptedBetween(@Param("from") Instant from, @Param("to") Instant to);
 
     @Query(value = "select nextval('quotation_number_seq')", nativeQuery = true)
     Long nextNumber();

@@ -1,5 +1,6 @@
 package com.ferrecotiza.quotation;
 
+import com.ferrecotiza.pdf.QuotationPdfRenderer;
 import com.ferrecotiza.quotation.QuotationDtos.QuotationDetail;
 import com.ferrecotiza.quotation.QuotationDtos.QuotationRequest;
 import com.ferrecotiza.quotation.QuotationDtos.QuotationSummary;
@@ -10,6 +11,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,9 +34,11 @@ import java.net.URI;
 public class QuotationController {
 
     private final QuotationService service;
+    private final QuotationPdfRenderer pdf;
 
-    public QuotationController(QuotationService service) {
+    public QuotationController(QuotationService service, QuotationPdfRenderer pdf) {
         this.service = service;
+        this.pdf = pdf;
     }
 
     @GetMapping
@@ -48,6 +54,17 @@ public class QuotationController {
     @Operation(summary = "Detalle de una cotización con sus líneas y totales")
     public QuotationDetail get(@PathVariable Long id) {
         return service.get(id);
+    }
+
+    @GetMapping(value = "/{id}/pdf", produces = MediaType.APPLICATION_PDF_VALUE)
+    @Operation(summary = "Descarga la cotización en PDF")
+    public ResponseEntity<byte[]> pdf(@PathVariable Long id) {
+        QuotationDetail detail = service.get(id);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.attachment().filename(detail.number() + ".pdf").build().toString())
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(pdf.render(detail));
     }
 
     @PostMapping

@@ -225,7 +225,7 @@ public class QuotationService {
         return value.stripTrailingZeros().toPlainString();
     }
 
-    QuotationSummary toSummary(Quotation q, LocalDate today) {
+    public QuotationSummary toSummary(Quotation q, LocalDate today) {
         return new QuotationSummary(q.getId(), q.getNumber(), q.getStatus(), q.getCustomer().getId(),
                 q.getCustomer().getName(), q.getCustomer().getPhone(), q.getIssuedAt(), q.getValidUntil(),
                 q.isExpired(today), q.getTotal());
